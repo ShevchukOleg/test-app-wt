@@ -1,0 +1,41 @@
+<div class="max-h-[253px] flex border-b-2 border-b-gray-200">
+  <div class="cover-img w-[165px] flex-shrink-0">
+    <img
+      alt="cover"
+      [src]="bookDescription()!.image"
+      (click)="openBookDetails()"
+    />
+  </div>
+  <div class="flex-grow flex flex-col px-4">
+    <h2 class="mb-quarter">{{ bookDescription()?.title ?? "" }}</h2>
+    @if (bookDescription()?.subtitle) {
+      <h4>{{ bookDescription()?.subtitle ?? "" }}</h4>
+    }
+    <h5 class="mb-half italic">{{ bookDescription()?.author ?? "" }}</h5>
+    <p class="book-description_body">{{ bookDescription()?.description_body }}</p>
+    <p class="text-sm mt-auto mb-1"><b>Categories:</b> {{ bookDescription()!.categories }}</p>
+  </div>
+  <div class="w-[80px] flex-shrink-0 flex flex-col justify-around gap-1 py-[24px]">
+    <a
+      mat-button
+      class="font-brown bg-green"
+      target="_blank"
+      [href]="bookDescription()?.buyLink | sanitize"
+      >Buy</a
+    >
+    <button
+      class="font-brown bg-yellow"
+      mat-button
+      (click)="openEditBookDialog()"
+    >
+      Edit
+    </button>
+    <button
+      class="font-brown bg-rose"
+      mat-button
+      (click)="deleteBook()"
+    >
+      Delete
+    </button>
+  </div>
+</div>

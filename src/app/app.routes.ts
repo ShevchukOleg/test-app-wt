@@ -1,12 +1,12 @@
-import { Routes } from '@angular/router'
+import { Routes } from '@angular/router';
+
+import { booksLoaderResolver } from './resolvers/books-loader.resolver';
 
 export const routes: Routes = [
   {
-    path: '',
-    loadComponent: () => import('./pages/home/home.page'),
+    path: 'books-list',
+    loadComponent: () => import('@pages/book-list/book-list.component').then(c => c.BookListComponent),
+    resolve: { initialData: booksLoaderResolver },
   },
-  {
-    path: 'other',
-    loadComponent: () => import('./pages/other/other.page'),
-  },
-]
+  { path: '', redirectTo: 'books-list', pathMatch: 'full' },
+];

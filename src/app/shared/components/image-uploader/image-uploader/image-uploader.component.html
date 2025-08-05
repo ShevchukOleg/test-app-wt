@@ -1,0 +1,47 @@
+<div class="uploader-container">
+  <p>Upload photo</p>
+  @if (value) {
+    <div class="preview-container">
+      <img
+        alt="Image preview"
+        [src]="value"
+      />
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Remove image"
+        (click)="updateImage()"
+      >
+        <mat-icon> refresh </mat-icon>
+      </button>
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Remove image"
+        (click)="removeImage()"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  }
+
+  @if (!value) {
+    <button
+      mat-stroked-button
+      type="button"
+      [disabled]="disabled"
+      (click)="fileInput.click()"
+    >
+      <mat-icon>upload_file</mat-icon>
+      <span>Choose Image</span>
+    </button>
+  }
+
+  <input
+    #fileInput
+    type="file"
+    hidden
+    accept="image/png, image/jpeg"
+    (change)="onFileSelected($event)"
+  />
+</div>

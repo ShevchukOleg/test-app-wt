@@ -1,0 +1,9 @@
+<section class="book-list-container">
+  <div class="2xl:max-w-[80vw] xl:max-w-[85vw] lg:max-w-[90vw] mx-auto py-[2vh] px-4">
+    <div class="grid grid-cols-1 gap-2 w-full">
+      @for (book of filteredBooks(); track book.id) {
+        <app-book-preview [bookDescription]="book" />
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+@use 'index' as i;
+
+footer {
+  display: flex;
+  padding: 0.5rem 1.5rem;
+  background-color: i.$app-grey;
+  @include i.font($family: Ubuntu, $size: 1.25rem, $weight: 500, $color: i.$app-olive);
+  background: linear-gradient(#2e6a85, #1b3e52, 60%, #0e293c 90%);
+
+  .cover-img {
+    @include i.cover-img(50px);
+  }
+}

@@ -1,0 +1,17 @@
+@use 'index' as i;
+
+.cover-img {
+  @include i.cover-img(60vh, 400px);
+}
+
+.description_header {
+  @include i.linesClamp(6);
+  @include i.font($size: 1.25rem, $weight: 500);
+  margin-bottom: 0.5rem;
+}
+
+.description-body {
+  @include i.linesClamp(13);
+  @include i.font($size: 1.125rem, $weight: 400);
+  margin-bottom: 0.5rem;
+}

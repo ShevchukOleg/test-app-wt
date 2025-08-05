@@ -1,0 +1,23 @@
+@mixin linesClamp($lines: 3) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: justify;
+}
+
+@mixin cover-img($height: 250px, $min-height: 1px) {
+  height: $height;
+  min-height: $min-height;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+}

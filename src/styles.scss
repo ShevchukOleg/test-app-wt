@@ -1,16 +1,35 @@
 /* You can add global styles to this file, and also import other style files */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@use 'tailwindcss';
+@use 'index' as *;
+@use 'overrides' as *;
 
 @layer base {
   html,
   body {
     height: 100%;
+    font-size: 16px;
   }
   body {
     margin: 0;
     font-family: Roboto, 'Helvetica Neue', sans-serif;
+  }
+}
+
+.font-brown.mdc-button.mat-mdc-button:not(:disabled) {
+  &.font-brown {
+    .mdc-button__label {
+      color: rgb(30, 14, 1);
+    }
+  }
+
+  &.bg-green {
+    background-color: $green-grey;
+  }
+  &.bg-yellow {
+    background-color: $app-gold;
+  }
+  &.bg-rose {
+    background-color: $app-rose;
   }
 }

@@ -1,0 +1,150 @@
+@use '@angular/material' as mat;
+@use 'constants' as c;
+.mat-typography {
+  p,
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font: {
+      size: 2rem;
+    }
+  }
+
+  h3 {
+    font: {
+      size: 1.5rem;
+    }
+  }
+  h4 {
+    font: {
+      size: 1.25rem;
+      style: normal;
+      weight: 500;
+    }
+  }
+  h5 {
+    font: {
+      size: 1rem;
+      style: normal;
+      weight: 500;
+    }
+  }
+}
+
+html body {
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    &.italic {
+      font-style: italic;
+    }
+
+    &.mb-quarter {
+      margin-bottom: 0.25rem;
+    }
+
+    &.mb-half {
+      margin-bottom: 0.5rem;
+    }
+
+    &.mb-1 {
+      margin-bottom: 1rem;
+    }
+
+    &.mt-auto {
+      margin-top: auto;
+    }
+  }
+}
+
+@include mat.button-overrides(
+  (
+    text-label-text-size: 20px,
+    text-horizontal-padding: 8px,
+  )
+);
+
+@include mat.fab-overrides(
+  (
+    container-color: c.$app-background,
+    small-container-color: c.$app-background,
+  )
+);
+
+@include mat.progress-spinner-overrides(
+  (
+    active-indicator-color: rgba(57, 190, 247, 0.829),
+  )
+);
+
+@include mat.form-field-overrides(
+  (
+    filled-container-color: c.$app-base,
+    outlined-outline-color: c.$app-base,
+    outlined-label-text-color: c.$app-base,
+    outlined-hover-outline-color: c.$app-silver,
+    outlined-hover-label-text-color: c.$app-silver,
+    outlined-focus-outline-color: c.$app-blue,
+    outlined-focus-label-text-color: c.$app-blue,
+  )
+);
+
+button.mat-mdc-button.rose:not(:disabled) .mdc-button__label {
+  color: c.$app-rose;
+}
+
+// Dialog restyling
+@include mat.dialog-overrides(
+  (
+    container-max-width: 95vw,
+    container-color: c.$app-sky-blue,
+    subhead-color: c.$dark-blue,
+    supporting-text-color: c.$app-grafit,
+  )
+);
+
+.mat-mdc-dialog-container {
+  .mat-mdc-dialog-title.mdc-dialog__title {
+    display: flex;
+    align-items: stretch;
+    padding: 1rem 1.5rem 0.5rem;
+    h2 {
+      font-size: 2.5rem;
+    }
+
+    .mat-mdc-mini-fab {
+      background-color: c.$app-grey;
+    }
+  }
+
+  mat-dialog-content.mat-mdc-dialog-content.mdc-dialog__content {
+    display: flex;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+  }
+}
+
+// Forms restyling
+mat-form-field.mat-mdc-form-field.mat-mdc-form-field-type-mat-input {
+  border-color: c.$app-blue;
+  outline: none;
+  div.mat-mdc-text-field-wrapper {
+    border-color: c.$app-blue;
+    outline: none;
+  }
+
+  div.mdc-text-field--outlined:not(.mdc-text-field--disabled).mat-mdc-notch-piece {
+    border-color: c.$app-blue;
+    outline: none;
+  }
+}

@@ -1,0 +1,35 @@
+<div mat-dialog-title>
+  <h2 class="book-title">{{ data.title }}</h2>
+  <button
+    mat-mini-fab
+    [mat-dialog-close]="true"
+    aria-label="Close dialog"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content class="flex gap-x-[24px]">
+  <div class="shrink-0 cover-img">
+    <img
+      class="cover-imge"
+      [src]="data.image"
+      [alt]="data.title"
+    />
+  </div>
+
+  <div class="grow-1">
+    <h3 class="mb-half">
+      <b>{{ data.subtitle }}</b>
+    </h3>
+    <p><strong>Author:</strong> {{ data.author }}</p>
+    <p><strong>Publishing house:</strong> {{ data.publishing_house }}</p>
+    <p class="mb-half"><strong>Дата публікації:</strong> {{ data.publication_date }}</p>
+
+    <p class="description_header">{{ data.description_header }}</p>
+    <p class="description-body">{{ data.description_body }}</p>
+
+    <p><strong>Price:</strong> {{ data.price }} $</p>
+    <p><strong>Available:</strong> {{ data.available ? "Yes" : "No" }}</p>
+  </div>
+</mat-dialog-content>

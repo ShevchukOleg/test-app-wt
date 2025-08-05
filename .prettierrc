@@ -12,7 +12,11 @@
     },
     {
       "files": ["*.html"],
-      "options": {}
+      "options": {
+        "singleAttributePerLine": true,
+         "htmlWhitespaceSensitivity": "css",
+         "singleQuote": false
+      }
     }
   ]
 }

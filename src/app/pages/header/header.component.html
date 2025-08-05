@@ -1,0 +1,65 @@
+<header class="header">
+  <div class="siteHeader_top">
+    <a routerLink="/">The world's most popular books</a>
+  </div>
+  <div class="siteHeader_content">
+    <div class="siteHeader_nav">
+      <ul class="flex justify-start items-center">
+        <li>
+          <button
+            class="rose"
+            mat-button
+            [disabled]="!!booksList().length"
+            (click)="restoreDB()"
+          >
+            Restore DB
+          </button>
+        </li>
+        <li>
+          <button
+            mat-button
+            extended
+            (click)="openCreateBookDialog()"
+          >
+            Add new book
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="search-wrapper">
+      <label
+        for="search-input"
+        class="search-label"
+        >Search</label
+      >
+      <input
+        id="search-input"
+        type="text"
+        [formControl]="searchControl"
+        class="search-input"
+        placeholder="Query..."
+      />
+    </div>
+
+    <ul class="flex justify-start items-center">
+      <li>
+        <a
+          mat-button
+          routerLink="/"
+        >
+          Sign In
+        </a>
+      </li>
+      <li>
+        <a
+          mat-button
+          routerLink="/"
+        >
+          Join
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+<div class="header-spacer"></div>

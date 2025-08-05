@@ -1,18 +1,19 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core'
-import { RouterOutlet } from '@angular/router'
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { RouterOutlet } from '@angular/router';
+
+import { FooterComponent } from '@pages/footer/footer.component';
+import { HeaderComponent } from '@pages/header/header.component';
+
+import { LoadingService } from './services/loading-service/loading.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: `<router-outlet />`,
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, MatProgressSpinnerModule],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
-  public readonly user = {
-    name: 'Jon',
-  }
-
-  getName() {
-    return this.user.name
-  }
+  public readonly isLoading = inject(LoadingService).isLoading;
 }

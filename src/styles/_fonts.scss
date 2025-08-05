@@ -1,0 +1,16 @@
+@use 'constants' as *;
+
+@mixin font($family: Roboto, $size: 1rem, $weight: 400, $style: normal, $color: $dark-brown) {
+  font-family: $family;
+  font-size: $size;
+  font-weight: $weight;
+  font-style: $style;
+  color: $color;
+}
+
+.roboto-16-normal {
+  @include font;
+}
+.roboto-16-normal-semiBold {
+  @include font($weight: 500);
+}

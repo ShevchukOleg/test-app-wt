@@ -1,0 +1,23 @@
+@use 'constants' as *;
+
+*,
+::after,
+::before {
+  box-sizing: border-box;
+}
+
+a,
+button,
+input,
+select {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  width: 100%;
+}

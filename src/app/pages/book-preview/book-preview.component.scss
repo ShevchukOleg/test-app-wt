@@ -1,0 +1,9 @@
+@use 'index' as i;
+.cover-img {
+  @include i.cover-img();
+}
+
+.book-description_body {
+  @include i.linesClamp(6);
+  font-size: 17px;
+}
